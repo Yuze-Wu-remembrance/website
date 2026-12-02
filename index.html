@@ -3,17 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>邬宇泽 · 个人主页</title>
-  <meta name="description" content="邬宇泽（Yuze Wu）的个人主页。关于技术、代码，以及慢慢长大的日常。">
+  <title>邬宇泽 · 个人博客</title>
+  <meta name="description" content="邬宇泽（Yuze Wu）的个人博客。代码笔记、折腾记录，还有慢慢长大的日常。">
   <meta name="theme-color" content="#0b0d1a">
-  <meta property="og:title" content="邬宇泽 · 个人主页">
+  <meta property="og:title" content="邬宇泽 · 个人博客">
   <meta property="og:description" content="在代码和星星之间，慢慢长大。">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <script>
+    // 每次打开页面，随机挑一张背景图（想加第三张，往这个数组里加名字即可）
+    (function () {
+      var backgrounds = ['bg-01', 'bg-02'];
+      var pick = backgrounds[Math.floor(Math.random() * backgrounds.length)];
+      document.documentElement.setAttribute('data-bg', pick);
+    })();
+  </script>
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body data-root="">
   <div class="backdrop" aria-hidden="true">
+    <div class="bg-image"></div>
+    <div class="bg-mask"></div>
     <div class="glow glow-one"></div>
     <div class="glow glow-two"></div>
     <div class="stars" id="stars"></div>
@@ -22,9 +32,10 @@
   <header class="site-header">
     <a class="brand" href="#top" aria-label="回到顶部">YW<span class="dot">.</span></a>
     <nav class="nav" aria-label="主导航">
+      <a href="#posts">文章</a>
       <a href="#about">关于</a>
       <a href="#stack">工具箱</a>
-      <a href="#projects">作品</a>
+      <a href="article/index.html">归档</a>
       <a href="#contact">联系</a>
     </nav>
     <a class="header-cta" href="https://github.com/Yuze-Wu-remembrance" target="_blank" rel="noopener noreferrer">
@@ -36,19 +47,19 @@
     <!-- 首屏 -->
     <section class="hero" id="top">
       <div class="hero-copy">
-        <p class="eyebrow reveal">✦ 欢迎来到我的小站</p>
+        <p class="eyebrow reveal">✦ 嗨，欢迎来到我的博客</p>
         <h1 class="reveal">
           你好，我是<br>
           <span class="gradient-text">邬宇泽</span>
           <span class="hero-en">Yuze Wu</span>
         </h1>
         <p class="hero-desc reveal">
-          喜欢把脑子里的想法，变成屏幕上真的能跑起来的东西。<br>
-          一边在 Linux 的小窗里敲代码，一边抬头看看星星。
+          这里是我写东西的地方：代码笔记、折腾记录，还有偶尔冒出来的小想法。<br>
+          一边在 Linux 的小窗里敲命令，一边抬头看看星星。
         </p>
         <div class="hero-actions reveal">
-          <a class="btn btn-primary" href="#projects">看看我的作品 <span aria-hidden="true">→</span></a>
-          <a class="btn btn-ghost" href="https://github.com/Yuze-Wu-remembrance" target="_blank" rel="noopener noreferrer">访问 GitHub</a>
+          <a class="btn btn-primary" href="#posts">读读文章 <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="article/index.html">全部文章</a>
         </div>
         <ul class="chips reveal" aria-label="常用环境">
           <li>Windows 11</li>
@@ -61,23 +72,34 @@
       <div class="hero-card reveal" aria-hidden="true">
         <div class="card-top">
           <span class="card-dot"></span><span class="card-dot"></span><span class="card-dot"></span>
-          <span class="card-title">~/hello-world</span>
+          <span class="card-title">~/blog</span>
         </div>
-        <pre class="card-code"><span class="c-dim"># 每一扇门后面，都是新的路</span>
-<span class="c-key">echo</span> <span class="c-str">"明天见，世界。"</span>
+        <pre class="card-code"><span class="c-dim"># 今天也在慢慢写</span>
+<span class="c-key">cat</span> <span class="c-str">"article/hello-world.html"</span>
 
-<span class="c-dim">// 正在运行：</span>
-<span class="c-fn">explore</span>(<span class="c-str">"代码"</span>)
-  .then(<span class="c-fn">build</span>)
+<span class="c-dim">// 新文章 = 复制模板 + 改内容 + push</span>
+<span class="c-fn">write</span>(<span class="c-str">"想法"</span>)
+  .then(<span class="c-fn">publish</span>)
   .catch(<span class="c-fn">learn</span>);</pre>
         <div class="card-status"><span class="pulse"></span> 一切正常，继续前进</div>
       </div>
     </section>
 
+    <!-- 最新文章 -->
+    <section class="section" id="posts">
+      <div class="section-head reveal">
+        <span class="section-index">01</span>
+        <h2>最新文章</h2>
+        <p class="section-sub">想到什么就写什么，慢慢攒起来。</p>
+      </div>
+      <div id="post-list" class="post-list" data-limit="3"></div>
+      <div class="more-link reveal"><a href="article/index.html">查看全部文章 <span aria-hidden="true">→</span></a></div>
+    </section>
+
     <!-- 关于 -->
     <section class="section" id="about">
       <div class="section-head reveal">
-        <span class="section-index">01</span>
+        <span class="section-index">02</span>
         <h2>关于我</h2>
         <p class="section-sub">一点点介绍，一点点风向。</p>
       </div>
@@ -85,7 +107,7 @@
         <article class="panel reveal">
           <h3>慢慢长大，慢慢写代码</h3>
           <p>我喜欢把复杂的事情拆成看得见的一小步。遇到问题就查资料、试一试、再改一改——能跑起来的那一刻，特别开心。</p>
-          <p>平时在 WSL2 + Ubuntu 里折腾命令行，也写一点网页。这里就是我的第一个小站，会慢慢长出新东西。</p>
+          <p>写博客也是一样：把学到的东西讲一遍，才算真的懂了。平时在 WSL2 + Ubuntu 里折腾命令行，也写一点网页。</p>
         </article>
         <div class="quote-panel reveal">
           <span class="quote-mark">“</span>
@@ -99,7 +121,7 @@
     <!-- 工具箱 -->
     <section class="section" id="stack">
       <div class="section-head reveal">
-        <span class="section-index">02</span>
+        <span class="section-index">03</span>
         <h2>我的工具箱</h2>
         <p class="section-sub">趁手的家伙事儿，一件件攒起来。</p>
       </div>
@@ -113,35 +135,12 @@
       </div>
     </section>
 
-    <!-- 作品 -->
-    <section class="section" id="projects">
-      <div class="section-head reveal">
-        <span class="section-index">03</span>
-        <h2>作品与收藏</h2>
-        <p class="section-sub">小小的起点，也会通往很远的地方。</p>
-      </div>
-      <div class="project-grid">
-        <a class="project-card reveal" href="https://github.com/Yuze-Wu-remembrance/website" target="_blank" rel="noopener noreferrer">
-          <div class="project-top"><span class="tag tag-live">已上线</span><span aria-hidden="true">↗</span></div>
-          <h3>个人主页</h3>
-          <p>就是这个网站。用 HTML、CSS 和一点点 JavaScript 做成的小站，会持续更新。</p>
-          <div class="project-tech"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
-        </a>
-        <div class="project-card project-placeholder reveal">
-          <div class="project-top"><span class="tag">施工中</span><span aria-hidden="true">✦</span></div>
-          <h3>下一个想法</h3>
-          <p>这里留一块空地。等新的点子长出来，就把它放到这里。</p>
-          <div class="project-tech"><span>敬请期待</span></div>
-        </div>
-      </div>
-    </section>
-
     <!-- 联系 -->
     <section class="section contact" id="contact">
       <div class="contact-inner reveal">
         <span class="section-index">04</span>
         <h2>打个招呼吧</h2>
-        <p>想看看我最近在做什么，或者想聊聊代码和好玩的东西？去 GitHub 找我就好~</p>
+        <p>想看看我最近在写什么，或者想聊聊代码和好玩的东西？去 GitHub 找我就好~</p>
         <a class="btn btn-primary" href="https://github.com/Yuze-Wu-remembrance" target="_blank" rel="noopener noreferrer">前往我的 GitHub <span aria-hidden="true">→</span></a>
       </div>
     </section>
@@ -149,12 +148,19 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <span>© <span id="year">2026</span> 邬宇泽 · Yuze Wu</span>
-      <span class="footer-note">乘着西风，明天见 🕊️</span>
-      <a href="#top">回到顶部 ↑</a>
+      <div class="footer-copy">
+        <span class="footer-owner">© <span id="year">2026</span> 邬宇泽 · Yuze Wu</span>
+        <span>本站网页代码、设计与文章内容的所有权及著作权归邬宇泽所有。</span>
+        <span class="footer-credit">背景插画著作权归 © miHoYo（上海米哈游网络科技股份有限公司）／《崩坏：星穹铁道》所有，仅作个人非商业展示，不作商业用途。</span>
+      </div>
+      <div class="footer-side">
+        <span class="footer-note">乘着西风，明天见 🕊️</span>
+        <a href="#top">回到顶部 ↑</a>
+      </div>
     </div>
   </footer>
 
+  <script src="posts.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

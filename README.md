@@ -1,38 +1,82 @@
-# 个人主页
+# 邬宇泽的个人博客
 
-邬宇泽（Yuze Wu）的个人主页，一个纯静态网站。
+一个**纯静态**博客：没有数据库、没有后端函数、没有构建步骤。文章就是一个个 HTML 文件，写完后 `git push` 即上线。
+
+## 为什么做成静态（关于免费套餐）
+
+动态博客需要跑服务器代码、连数据库，会消耗请求数 / 运行时长 / 存储等免费额度，而各家额度政策随时可能调整。静态站点只是把现成文件发出去，不调用后端、不查库，静态资产请求通常也不按 Worker 调用计费——**基本不存在「免费额度用完了网站就垮」的问题**。代价是没有自带评论和在线后台，但对个人小博客来说够用了。
+
+## 目录结构
+
+```
+webside/
+├── index.html              博客首页（最新文章 + 关于 + 工具箱 + 联系）
+├── article/
+│   ├── index.html          全部文章归档
+│   ├── _template.html      写新文章用的模板（复制它，别删）
+│   ├── 2026-12-02-hello-world.html
+│   └── 2026-12-02-static-blog.html
+├── posts.js                ★ 文章清单，唯一需要手动维护的数据文件
+├── styles.css              全站样式、随机背景与蒙版、文章排版
+├── script.js               生成文章列表、星星背景、滚动动画、年份
+├── bg-01.jpg               背景图（明亮款，来自《崩坏：星穹铁道》）
+├── bg-02.jpg               背景图（深色款，来自《崩坏：星穹铁道》）
+├── favicon.svg
+└── README.md
+```
+
+## 写新文章（三步）
+
+1. 复制 `article/_template.html`，改名为 `article/2026-12-03-我的标题.html`（用日期开头，方便排序）。
+2. 打开它，把带 `TODO` 的 `<title>`、`.article-kicker`、`<h1>`、`.article-lead` 和 `.article-body` 换成自己的内容。正文可以用 `<h2>`、`<p>`、`<ul>`、`<blockquote>`、`<pre><code>`。
+3. 在根目录 `posts.js` 的数组**最前面**加一条：
+
+```js
+{
+  title: "文章标题",
+  date: "2026-12-03",
+  tag: "随笔",
+  desc: "列表里显示的一小段摘要。",
+  file: "article/2026-12-03-我的标题.html"
+}
+```
+
+首页会自动显示最新 3 篇，归档页显示全部，**都不用改 HTML**。最后：
+
+```bash
+git add .
+git commit -m "Add new post"
+git push
+```
+
+## 随机背景
+
+每次打开页面，会随机挑一张背景图。蒙版会根据图片明暗自动调深浅（亮图压得更暗，保证白字可读）。
+
+- 图片：`bg-01.jpg`（亮）、`bg-02.jpg`（暗），都放在根目录。
+- 想加第三张：把图片放进根目录 → 在每个 HTML 的 `<head>` 里给 `backgrounds` 数组加上名字 → 在 `styles.css` 里补一条 `html[data-bg="bg-03"] .bg-image { ... }` 和对应的 `.bg-mask` 规则。
 
 ## 本地预览
 
-直接用浏览器打开 `index.html` 即可；也可以在本目录启动一个本地服务：
+直接双击 `index.html` 就能看（纯静态，`file://` 也能正常显示文章列表）；或者起个本地服务：
 
 ```bash
-# Python
 python -m http.server 8000
 ```
 
 然后访问 <http://localhost:8000>。
 
-## 文件说明
-
-| 文件 | 作用 |
-| --- | --- |
-| `index.html` | 页面结构、文案和链接 |
-| `styles.css` | 样式、配色和响应式布局 |
-| `script.js` | 星星背景、滚动出现动画、年份 |
-| `favicon.svg` | 网站图标 |
-
-## 想改内容？
-
-- 名字、介绍、链接：编辑 `index.html` 里的文字和 `href`
-- 配色：修改 `styles.css` 顶部的 `:root` 变量
-- 作品卡片：复制 `index.html` 里 `project-card` 那一块，改成自己的项目
-
-> 小提醒：这是一份**公开**主页，请不要把生日、学校、家庭住址、邮箱、账号密码等私人信息写进去。
-
 ## 部署
 
-仓库：`git@github.com:Yuze-Wu-remembrance/website.git`
+仓库：`git@github.com:Yuze-Wu-remembrance/website.git`（分支 `main`）
 
-推送后，到 GitHub 仓库 **Settings → Pages**，Source 选 `main` / `root`，保存后就能通过
-`https://yuze-wu-remembrance.github.io/website/` 访问啦（首次生效可能需要几分钟）。
+推送后 Cloudflare 会自动构建，线上地址：<https://wyz-remembrance.top/>
+
+## 所有权与版权
+
+- **本站归邬宇泽所有**：网页代码、页面设计、文章内容的所有权及著作权归邬宇泽所有。
+- **背景插画版权归米哈游**：© miHoYo（上海米哈游网络科技股份有限公司）／《崩坏：星穹铁道》，此处仅作个人非商业展示，不作商业用途。以上声明已写在每页页脚。若日后站点转为商用，需取得授权或更换为自有 / 已授权素材。
+
+## 隐私提醒
+
+这是**公开仓库 + 公开网站**，请不要写入生日、学校、住址、邮箱、账号密码等私人信息。

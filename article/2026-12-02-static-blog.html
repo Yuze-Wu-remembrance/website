@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>为什么我把博客做成纯静态 · 邬宇泽的博客</title>
+  <meta name="description" content="不用数据库、不用后端函数，文章就是一个个 HTML 文件。聊聊这个选择，还有为什么不用担心免费额度。">
+  <meta name="theme-color" content="#0b0d1a">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <script>
+    (function () {
+      var backgrounds = ['bg-01', 'bg-02'];
+      var pick = backgrounds[Math.floor(Math.random() * backgrounds.length)];
+      document.documentElement.setAttribute('data-bg', pick);
+    })();
+  </script>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body data-root="../">
+  <div class="backdrop" aria-hidden="true">
+    <div class="bg-image"></div>
+    <div class="bg-mask"></div>
+    <div class="glow glow-one"></div>
+    <div class="glow glow-two"></div>
+    <div class="stars" id="stars"></div>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="回到首页">YW<span class="dot">.</span></a>
+    <nav class="nav" aria-label="主导航">
+      <a href="../index.html#posts">文章</a>
+      <a href="../index.html#about">关于</a>
+      <a href="../index.html#stack">工具箱</a>
+      <a href="index.html">归档</a>
+      <a href="../index.html#contact">联系</a>
+    </nav>
+    <a class="header-cta" href="https://github.com/Yuze-Wu-remembrance" target="_blank" rel="noopener noreferrer">
+      GitHub <span aria-hidden="true">↗</span>
+    </a>
+  </header>
+
+  <main class="article-page" id="top">
+    <article class="article-wrap">
+      <a class="back-link" href="index.html">← 全部文章</a>
+
+      <header class="article-head">
+        <p class="article-kicker">技术 · 2026-12-02</p>
+        <h1>为什么我把博客做成纯静态</h1>
+        <p class="article-lead">一开始也想过「动态博客」，后来选了最朴素的办法：一堆 HTML 文件。这篇聊聊为什么。</p>
+      </header>
+
+      <div class="article-body">
+        <p>做博客之前，我先想了一个有点现实的问题：<strong>免费套餐能撑多久？</strong> 动态博客看起来很方便——后台点点就能发文、有评论、有搜索，可它背后通常要跑服务器代码、连数据库。这些都有额度：请求数、运行时长、存储容量，而且各家说调整就调整。一个只是想写点东西的个人站，不太想天天惦记这个。</p>
+
+        <h2>静态和动态，差在哪</h2>
+        <p>用最简单的话说：</p>
+        <ul>
+          <li><strong>动态</strong>：有人访问时，服务器现场查数据库、拼出页面，再发给浏览器。灵活，但要算力和存储。</li>
+          <li><strong>静态</strong>：页面早就写好放在那儿了，服务器只负责把文件原样发出去。不查库、不跑函数。</li>
+        </ul>
+        <p>我的文章又不会每秒变一次，写完就定在那儿。那就没必要每次访问都重新拼一遍——静态正合适。</p>
+
+        <h2>于是「撑多久」这个问题就消失了</h2>
+        <p>纯静态站点托管时，请求的是普通文件，不消耗后端函数次数，也用不到数据库或 KV 存储。Cloudflare 这类平台对静态资产的请求本来就不按 Worker 调用计费，免费层足够放一个个人博客。换句话说：<strong>没有需要「用完」的额度。</strong></p>
+        <p>顺带还有几个好处：加载快（文件可以直接缓存到边缘节点）、几乎不会挂（没有数据库可以崩）、备份简单（整个仓库就是全部内容）、换托管方也容易（把文件搬走就行）。</p>
+
+        <blockquote>越简单的东西，越少地方会坏。</blockquote>
+
+        <h2>那发一篇文章要做几步？</h2>
+        <p>三步，都在本地完成：</p>
+        <ol>
+          <li>复制 <code>article/_template.html</code>，改名成 <code>2026-12-03-标题.html</code>；</li>
+          <li>改掉里面的标题、日期和正文，再到根目录 <code>posts.js</code> 数组最前面加一条记录；</li>
+          <li>提交并推送。</li>
+        </ol>
+        <pre><code>git add .
+git commit -m "Add new post"
+git push</code></pre>
+        <p>推上去之后，Cloudflare 会自动重新构建，站点就更新了。首页的最新文章和归档页的列表，都由 <code>posts.js</code> 自动生成，不用手动去改首页 HTML。</p>
+
+        <h2>当然也有让步</h2>
+        <p>没有后台，就没有自带的评论、全文搜索和在线编辑器。但对一个人写的小博客来说，这些都不是必需的；真需要的时候，也可以后面再单独挂第三方服务，不必现在就把整站变复杂。</p>
+
+        <hr>
+
+        <p>所以最后的答案很简单：写文章就是加一个文件。剩下的交给 Git 和 CDN 就好啦。</p>
+        <p>明天见 🕊️</p>
+      </div>
+
+      <div class="article-end">
+        <span>—— 写于 2026 年 12 月 2 日</span>
+        <a href="index.html">← 回到文章列表</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-copy">
+        <span class="footer-owner">© <span id="year">2026</span> 邬宇泽 · Yuze Wu</span>
+        <span>本站网页代码、设计与文章内容的所有权及著作权归邬宇泽所有。</span>
+        <span class="footer-credit">背景插画著作权归 © miHoYo（上海米哈游网络科技股份有限公司）／《崩坏：星穹铁道》所有，仅作个人非商业展示，不作商业用途。</span>
+      </div>
+      <div class="footer-side">
+        <span class="footer-note">乘着西风，明天见 🕊️</span>
+        <a href="../index.html">回到首页 ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  新文章模板 —— 用法（详细见根目录 README.md）：
+  1. 复制这个文件，改名为「日期-标题.html」，例如 2026-12-03-my-post.html
+  2. 把下面带 TODO 的地方换成自己的内容
+  3. 在根目录 posts.js 数组最前面加一条记录
+  4. git add / commit / push
+  ============================================================
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- TODO: 改文章标题 -->
+  <title>文章标题 · 邬宇泽的博客</title>
+  <!-- TODO: 改简介 -->
+  <meta name="description" content="这篇文章的简介。">
+  <meta name="theme-color" content="#0b0d1a">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <script>
+    (function () {
+      var backgrounds = ['bg-01', 'bg-02'];
+      var pick = backgrounds[Math.floor(Math.random() * backgrounds.length)];
+      document.documentElement.setAttribute('data-bg', pick);
+    })();
+  </script>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body data-root="../">
+  <div class="backdrop" aria-hidden="true">
+    <div class="bg-image"></div>
+    <div class="bg-mask"></div>
+    <div class="glow glow-one"></div>
+    <div class="glow glow-two"></div>
+    <div class="stars" id="stars"></div>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="回到首页">YW<span class="dot">.</span></a>
+    <nav class="nav" aria-label="主导航">
+      <a href="../index.html#posts">文章</a>
+      <a href="../index.html#about">关于</a>
+      <a href="../index.html#stack">工具箱</a>
+      <a href="index.html">归档</a>
+      <a href="../index.html#contact">联系</a>
+    </nav>
+    <a class="header-cta" href="https://github.com/Yuze-Wu-remembrance" target="_blank" rel="noopener noreferrer">
+      GitHub <span aria-hidden="true">↗</span>
+    </a>
+  </header>
+
+  <main class="article-page" id="top">
+    <article class="article-wrap">
+      <a class="back-link" href="index.html">← 全部文章</a>
+
+      <header class="article-head">
+        <!-- TODO: 改分类和日期 -->
+        <p class="article-kicker">随笔 · 2026-12-02</p>
+        <!-- TODO: 改标题 -->
+        <h1>文章标题</h1>
+        <!-- TODO: 改导语 -->
+        <p class="article-lead">用一两句话说说这篇文章写了什么。</p>
+      </header>
+
+      <!-- TODO: 正文写在这里，可以用 h2 / p / ul / blockquote / pre / code -->
+      <div class="article-body">
+        <p>从这里开始写正文。</p>
+
+        <h2>小标题</h2>
+        <p>一段话。可以用 <strong>加粗</strong>、<a href="../index.html">链接</a>、<code>行内代码</code>。</p>
+
+        <ul>
+          <li>列表项一</li>
+          <li>列表项二</li>
+        </ul>
+
+        <blockquote>想强调的话，可以放在引用块里。</blockquote>
+
+        <pre><code># 代码块
+echo "明天见，世界。"</code></pre>
+
+        <hr>
+        <p>结尾写点什么吧~</p>
+      </div>
+
+      <div class="article-end">
+        <!-- TODO: 改日期 -->
+        <span>—— 写于 2026 年 12 月 2 日</span>
+        <a href="index.html">← 回到文章列表</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-copy">
+        <span class="footer-owner">© <span id="year">2026</span> 邬宇泽 · Yuze Wu</span>
+        <span>本站网页代码、设计与文章内容的所有权及著作权归邬宇泽所有。</span>
+        <span class="footer-credit">背景插画著作权归 © miHoYo（上海米哈游网络科技股份有限公司）／《崩坏：星穹铁道》所有，仅作个人非商业展示，不作商业用途。</span>
+      </div>
+      <div class="footer-side">
+        <span class="footer-note">乘着西风，明天见 🕊️</span>
+        <a href="../index.html">回到首页 ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

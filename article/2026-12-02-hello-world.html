@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>你好，世界——博客开张啦 · 邬宇泽的博客</title>
+  <meta name="description" content="把原来的单页主页改成博客了。以后代码笔记、折腾记录、偶尔冒出来的小想法，都放在这儿。">
+  <meta name="theme-color" content="#0b0d1a">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <script>
+    (function () {
+      var backgrounds = ['bg-01', 'bg-02'];
+      var pick = backgrounds[Math.floor(Math.random() * backgrounds.length)];
+      document.documentElement.setAttribute('data-bg', pick);
+    })();
+  </script>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body data-root="../">
+  <div class="backdrop" aria-hidden="true">
+    <div class="bg-image"></div>
+    <div class="bg-mask"></div>
+    <div class="glow glow-one"></div>
+    <div class="glow glow-two"></div>
+    <div class="stars" id="stars"></div>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="回到首页">YW<span class="dot">.</span></a>
+    <nav class="nav" aria-label="主导航">
+      <a href="../index.html#posts">文章</a>
+      <a href="../index.html#about">关于</a>
+      <a href="../index.html#stack">工具箱</a>
+      <a href="index.html">归档</a>
+      <a href="../index.html#contact">联系</a>
+    </nav>
+    <a class="header-cta" href="https://github.com/Yuze-Wu-remembrance" target="_blank" rel="noopener noreferrer">
+      GitHub <span aria-hidden="true">↗</span>
+    </a>
+  </header>
+
+  <main class="article-page" id="top">
+    <article class="article-wrap">
+      <a class="back-link" href="index.html">← 全部文章</a>
+
+      <header class="article-head">
+        <p class="article-kicker">随笔 · 2026-12-02</p>
+        <h1>你好，世界——博客开张啦</h1>
+        <p class="article-lead">把原来那个只有一页的主页改成博客了。以后这里会慢慢长出新的文章。</p>
+      </header>
+
+      <div class="article-body">
+        <p>之前这个网站只有一页，介绍完自己就没了。想写点什么的时候，总觉得没地方放。所以今天把它改成了博客：首页留着，文章单独放在 <code>article/</code> 里，写完一篇就多一扇小门。</p>
+
+        <h2>为什么想写博客</h2>
+        <p>有个很朴素的理由：<strong>把学到的东西讲一遍，才知道自己是不是真的懂了。</strong> 看教程的时候常常觉得「嗯，会了」，可一到自己从头讲，就会卡在某一句上说不下去——那一句就是还没弄明白的地方。</p>
+        <p>写下来还有个好处：过几个月回头翻，能看见自己是怎么一点点走过来的。比只记得「我好像学过这个」要踏实得多。</p>
+
+        <blockquote>能把别人讲明白，才是真的懂了。</blockquote>
+
+        <h2>这里会写什么</h2>
+        <ul>
+          <li><strong>代码笔记</strong>：网页、命令行、偶尔踩到的坑，以及坑是怎么填上的。</li>
+          <li><strong>折腾记录</strong>：把网站搬上云、配 SSH、调样式这类「过程比结果长」的事。</li>
+          <li><strong>碎碎念</strong>：看到的好看的东西、突然冒出来的想法，写短一点也没关系。</li>
+        </ul>
+        <p>不给自己定更新计划。想写就写，写不动就先放着——博客又不会催人。</p>
+
+        <h2>这里不会写什么</h2>
+        <p>这是一个公开的地方，所以生日、学校、住址、账号这些私人的东西都不会放上来。只写适合被陌生人看到的内容，这条会一直守着。</p>
+
+        <hr>
+
+        <p>第一篇文章就写到这儿吧，不用写得太满，留一点位置给以后。</p>
+        <p>明天见 🕊️</p>
+      </div>
+
+      <div class="article-end">
+        <span>—— 写于 2026 年 12 月 2 日</span>
+        <a href="index.html">← 回到文章列表</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-copy">
+        <span class="footer-owner">© <span id="year">2026</span> 邬宇泽 · Yuze Wu</span>
+        <span>本站网页代码、设计与文章内容的所有权及著作权归邬宇泽所有。</span>
+        <span class="footer-credit">背景插画著作权归 © miHoYo（上海米哈游网络科技股份有限公司）／《崩坏：星穹铁道》所有，仅作个人非商业展示，不作商业用途。</span>
+      </div>
+      <div class="footer-side">
+        <span class="footer-note">乘着西风，明天见 🕊️</span>
+        <a href="../index.html">回到首页 ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>
