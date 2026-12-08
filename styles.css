@@ -44,10 +44,10 @@ h1, h2, h3 { line-height: 1.25; margin: 0; }
   background-size: cover;
   transform: scale(1.02);
 }
-/* bg-01 是明亮的粉白插画，压暗一些，白字才看得清 */
-html[data-bg="bg-01"] .bg-image { background-image: url("bg-01.jpg"); filter: brightness(.7) saturate(1.05); }
-/* bg-02 本身是深蓝紫，轻轻压一下就够 */
-html[data-bg="bg-02"] .bg-image { background-image: url("bg-02.jpg"); filter: brightness(.88) saturate(1.08); }
+/* bg-01 是明亮的粉白插画，压暗一些，白字才看得清（图片托管在米游社 CDN） */
+html[data-bg="bg-01"] .bg-image { background-image: url("https://upload-bbs.miyoushe.com/upload/2026/11/24/288909600/60a6810c1bfe45dd06b2467510d7874a_8161812091791092718.jpg"); filter: brightness(.7) saturate(1.05); }
+/* bg-02 本身是深蓝紫，轻轻压一下就够（图片托管在米游社 CDN） */
+html[data-bg="bg-02"] .bg-image { background-image: url("https://upload-bbs.miyoushe.com/upload/2026/11/24/288909600/8176f6f749894b8eb414f1259306fa47_8535606292830731283.jpg"); filter: brightness(.88) saturate(1.08); }
 
 .bg-mask { position: absolute; inset: 0; }
 html[data-bg="bg-01"] .bg-mask {

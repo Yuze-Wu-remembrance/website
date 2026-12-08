@@ -19,8 +19,6 @@ webside/
 ├── posts.js                ★ 文章清单，唯一需要手动维护的数据文件
 ├── styles.css              全站样式、随机背景与蒙版、文章排版
 ├── script.js               生成文章列表、星星背景、滚动动画、年份
-├── bg-01.jpg               背景图（明亮款，来自《崩坏：星穹铁道》）
-├── bg-02.jpg               背景图（深色款，来自《崩坏：星穹铁道》）
 ├── favicon.svg
 └── README.md
 ```
@@ -53,8 +51,9 @@ git push
 
 每次打开页面，会随机挑一张背景图。蒙版会根据图片明暗自动调深浅（亮图压得更暗，保证白字可读）。
 
-- 图片：`bg-01.jpg`（亮）、`bg-02.jpg`（暗），都放在根目录。
-- 想加第三张：把图片放进根目录 → 在每个 HTML 的 `<head>` 里给 `backgrounds` 数组加上名字 → 在 `styles.css` 里补一条 `html[data-bg="bg-03"] .bg-image { ... }` 和对应的 `.bg-mask` 规则。
+- 图片不放在仓库里，直接引用米游社 CDN：`bg-01`（亮）、`bg-02`（暗），URL 写在 `styles.css` 的 `.bg-image` 规则里。仓库因此不存大图。
+- 想加第三张：在每个 HTML 的 `<head>` 里给 `backgrounds` 数组加上名字 → 在 `styles.css` 里补一条 `html[data-bg="bg-03"] .bg-image { background-image: url("图片地址"); ... }` 和对应的 `.bg-mask` 规则。
+- 小提醒：图片托管在第三方 CDN，如果哪天链接失效，背景会退回纯深色 `--bg`，页面仍可正常阅读。
 
 ## 本地预览
 
