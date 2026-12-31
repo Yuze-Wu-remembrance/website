@@ -70,10 +70,12 @@ python -m http.server 8000
 本站通过 GitHub Pages 部署。推送到 `main` 分支后，GitHub Actions 会自动发布仓库根目录；也可以在仓库的 **Actions** 页面查看部署状态。
 
 - 仓库：<https://github.com/Yuze-Wu-remembrance/website>
-- 网站：<https://wyz-remembrance.top/>
+- 网站（自定义域名）：<http://wyz-remembrance.top/>
 - GitHub Pages 默认地址：<https://Yuze-Wu-remembrance.github.io/website/>
 
 新增或修改文章后，提交并推送到 `main` 即可触发部署。首次部署或部署设置变更时，可在仓库 **Settings → Pages** 确认 **Build and deployment** 的 **Source** 为 **GitHub Actions**。
+
+自定义域名目前可通过 HTTP 访问；GitHub Pages 尚未签发该域名的 HTTPS 证书。证书签发后，可在 **Settings → Pages** 开启 **Enforce HTTPS**。
 
 ## 所有权与版权
 
