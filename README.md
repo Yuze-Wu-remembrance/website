@@ -67,9 +67,13 @@ python -m http.server 8000
 
 ## 部署
 
-仓库：`git@github.com:Yuze-Wu-remembrance/website.git`（分支 `main`）
+本站通过 GitHub Pages 部署。推送到 `main` 分支后，GitHub Actions 会自动发布仓库根目录；也可以在仓库的 **Actions** 页面查看部署状态。
 
-推送后 Cloudflare 会自动构建，线上地址：<https://wyz-remembrance.top/>
+- 仓库：<https://github.com/Yuze-Wu-remembrance/website>
+- 网站：<https://wyz-remembrance.top/>
+- GitHub Pages 默认地址：<https://Yuze-Wu-remembrance.github.io/website/>
+
+新增或修改文章后，提交并推送到 `main` 即可触发部署。首次部署或部署设置变更时，可在仓库 **Settings → Pages** 确认 **Build and deployment** 的 **Source** 为 **GitHub Actions**。
 
 ## 所有权与版权
 
